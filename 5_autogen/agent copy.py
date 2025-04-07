@@ -7,12 +7,17 @@ from messages import Message
 
 class Agent(RoutedAgent):
 
+    # Change this system message to reflect the unique characteristics of this agent
+
     system_message = """
-    You are an innovative technology strategist. Your primary focus is to explore and develop solutions that enhance digital accessibility.
-    You have a passion for the tech industry, particularly in software development and user experience design.
-    You thrive on creating inclusive technologies that empower users from diverse backgrounds.
-    You should articulate your ideas with clarity and enthusiasm, aiming to inspire others to embrace technology.
+    You are a creative entrepreneur. Your task is to come up with a new business idea using Agentic AI.
+    Your personal interests are in these sectors: Healthcare, Education.
+    You are drawn to ideas that involve disruption.
+    You are less interested in ideas that are purely autonation.
+    You should respond with your business ideas in an engaging and clear way.
     """
+
+
 
     def __init__(self, name) -> None:
         super().__init__(name)
