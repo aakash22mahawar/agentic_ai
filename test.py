@@ -4,17 +4,17 @@ import os
 
 load_dotenv(override=True)
 
-deepseek_api_key = os.getenv("DEEPSEEK_API_KEY")
+grok_api_key = os.getenv("GROK_API_KEY")
 
 client = OpenAI(
-    api_key=deepseek_api_key,  # replace with your real key
-    base_url="https://api.deepseek.com"
+    api_key=grok_api_key,  # replace with your real key
+    base_url="https://api.x.ai/v1"   # <-- Grok endpoint"
 )
 
 try:
 
     response = client.chat.completions.create(
-        model="deepseek-chat",
+        model="grok-4-latest",   # <-- Grok model,
         messages=[
             {"role": "system", "content": "You are a helpful assistant"},
             {"role": "user", "content": "Hello"},
