@@ -21,3 +21,5 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="sky")) as ui:
 
 ui.launch(inbrowser=True)
 
+
+

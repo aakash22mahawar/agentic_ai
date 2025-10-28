@@ -1,7 +1,17 @@
+# it will decompose the broad query/serach into set of smaller queries/seraches in order to provide more insightful response
+
 from pydantic import BaseModel, Field
 from agents import Agent
+from agents.extensions.models.litellm_model import LitellmModel
+from dotenv import load_dotenv
+import os
 
-HOW_MANY_SEARCHES = 5
+
+
+load_dotenv(override=True)
+grok_api_key = os.getenv("GROK_API_KEY")
+
+HOW_MANY_SEARCHES = 3
 
 INSTRUCTIONS = f"You are a helpful research assistant. Given a query, come up with a set of web searches \
 to perform to best answer the query. Output {HOW_MANY_SEARCHES} terms to query for."
@@ -14,10 +24,11 @@ class WebSearchItem(BaseModel):
 
 class WebSearchPlan(BaseModel):
     searches: list[WebSearchItem] = Field(description="A list of web searches to perform to best answer the query.")
+
     
 planner_agent = Agent(
-    name="PlannerAgent",
+    name="Planner agent",
     instructions=INSTRUCTIONS,
-    model="gpt-4o-mini",
+    model=LitellmModel(model="xai/grok-4-fast", api_key=grok_api_key),
     output_type=WebSearchPlan,
 )
