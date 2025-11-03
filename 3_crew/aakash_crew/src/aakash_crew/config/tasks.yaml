@@ -1,0 +1,27 @@
+research_task:
+  description: >
+    Find 5 potential candidates for a senior data engineer role.
+    The ideal candidate should have 5+ years of experience in Python,Snowflake and DBT.
+    The current year is 2025.
+    The candidates should be from India.
+    The candidates should be having Remote work experience.
+
+  expected_output: >
+    A list of 5 candidates with their names, current roles, and a summary of their experience.
+  agent: researcher
+
+
+decision_task:
+  description: >
+    Evaluate the 5 researched candidates based on their experience, 
+    skills in Python, Snowflake, and DBT, as well as their remote work history. 
+    Choose the single most suitable candidate for the Senior Data Engineer role.
+    Justify your decision clearly with reasoning for why this candidate is the best fit 
+    based on the provided requirements.
+
+  expected_output: >
+    The name of the selected candidate, along with a concise explanation 
+    comparing them to the others and justifying the final choice.
+
+  agent: decision_maker
+  output_file: report_aakash.md
