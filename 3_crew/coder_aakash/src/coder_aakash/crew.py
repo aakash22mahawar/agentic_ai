@@ -1,6 +1,9 @@
 from crewai import Agent, Crew, Process, Task,LLM
 from crewai.project import CrewBase, agent, crew, task
 from crewai_tools import SerperDevTool  # optional tool for web search
+from crewai_tools import CodeInterpreterTool
+
+
 import os           
 from dotenv import load_dotenv
 
@@ -8,6 +11,9 @@ from dotenv import load_dotenv
 # Load Grok API key
 load_dotenv(override=True)
 grok_api_key = os.getenv("GROK_API_KEY")
+
+# Initialize the tool
+code_interpreter = CodeInterpreterTool()
 
 # Define your LLM (using Grok instead of OpenAI)
 llm = LLM(
@@ -35,10 +41,11 @@ class Coder():
             config=self.agents_config['coder'],
             verbose=True,
             llm = llm,
-            #allow_code_execution=True,
-            #code_execution_mode="safe",  # Uses Docker for safety
-            max_execution_time=30, 
-            max_retry_limit=3 
+            allow_code_execution=True,
+            code_execution_mode="safe",  # Uses Docker for safety
+            max_execution_time=300, 
+            max_retry_limit=3 ,
+            tools=[code_interpreter]
     )
 
 

@@ -1,12 +1,6 @@
-#!/usr/bin/env python
-import sys
-import warnings
+from engg_team_aakash.crew import EngineeringTeam
 import os
-from datetime import datetime
 
-from engineering_team.crew import EngineeringTeam
-
-warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 # Create output directory if it doesn't exist
 os.makedirs('output', exist_ok=True)
