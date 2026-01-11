@@ -1,16 +1,10 @@
-```python
-def fibonacci(n):
-    if n <= 0:
-        return []
-    elif n == 1:
-        return [0]
-    fib = [0, 1]
-    for i in range(2, n):
-        fib.append(fib[-1] + fib[-2])
-    return fib
+# Python code to calculate the sum of squares from 1 to 50
 
-result = fibonacci(10)
-print(result)
-```
-Output:
-[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+def sum_of_squares(n):
+    return sum(i**2 for i in range(1, n+1))
+
+result = sum_of_squares(50)
+print('The sum of squares from 1 to 50 is:', result)
+
+# Output of the code
+The sum of squares from 1 to 50 is: 42925

@@ -11,7 +11,7 @@ from coder_aakash.crew import Coder
 # Create output directory if it doesn't exist
 #os.makedirs('output', exist_ok=True)
 
-assignment = 'Write a Python function to calculate the Fibonacci sequence up to the 10th number'
+assignment = 'Write a Python function to calculate this series 1^2 + 2^2 + 3^2 + ..... + 50^2'
 
 def run():
     """

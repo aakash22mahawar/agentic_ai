@@ -1,0 +1,62 @@
+fetch_docs_task:
+  description: >
+    Retrieve the movie metadata entries most relevant to the query "{query}".
+    Use the MovieWeaviateTool to perform vector or keyword search. 
+    Ensure the search strictly follows "{query}" with no assumptions.
+  expected_output: >
+    A curated and cleaned JSON-compliant list of complete movie records—each directly related
+    to the query—containing fields like title, genres, directors, cast, release year,
+    summary, and IMDb rating.
+  agent: doc_rag_agent
+  output_file: "output/movie_list.json"
+
+web_search_task:
+  description: >
+    Gather supplemental online information for each movie returned by fetch_docs_task.
+    Only extract lightweight, concise insights.
+    For each movie, strictly limit the information to:
+    - Top 3 cast members only
+    - Maximum 2 short critic review quotes
+    - Budget (one number)
+    - Box-office (one number)
+    - Rotten Tomatoes score (one number)
+    - One source URL
+    Do NOT include extra text, analysis, or long paragraphs.
+    Keep the JSON compact to avoid exceeding token limits.
+  expected_output: >
+    A well-structured JSON summary of enriched movie insights mapped by movie title.
+  agent: web_search_agent
+  context:
+    - fetch_docs_task
+  output_file: "output/movie_insights.json"
+
+movie_summary_task:
+  description: >
+    Generate a unified analytical summary using both Weaviate metadata and external
+    web-enriched insights. Highlight genre trends, director performance, IMDb score
+    comparisons, year-wise trends, and country-level variations.
+  expected_output: >
+    A comprehensive yet concise analysis summarizing key observations, trends,
+    and relationships in the combined movie dataset.
+  agent: research_analysis_agent
+  context:
+    - fetch_docs_task
+    - web_search_task
+  output_file: "output/movie_summary.md"
+
+visualization_task:
+  description: >
+    Produce visualizations based on the combined insights derived in movie_summary_task.
+    You MUST save each generated plot as a PNG.
+    Use matplotlib and ensure the output is pure Python code with no markdown.
+  expected_output: >
+    A Python script that generates multiple PNG charts stored inside
+    the working directory such as:
+    - genre_distribution.png
+    - year_trends.png
+    - rating_distribution.png
+    The script must save each figure using plt.savefig().
+  agent: coding_agent
+  context:
+    - movie_summary_task
+  output_file: "output/movie_viz.py"

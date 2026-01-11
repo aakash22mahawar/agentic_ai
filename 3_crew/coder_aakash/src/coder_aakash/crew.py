@@ -17,7 +17,7 @@ code_interpreter = CodeInterpreterTool()
 
 # Define your LLM (using Grok instead of OpenAI)
 llm = LLM(
-    model="grok-4-fast",
+    model="grok-code-fast-1",
     temperature=0.7,
     base_url="https://api.x.ai/v1/",
     api_key=grok_api_key
@@ -43,7 +43,7 @@ class Coder():
             llm = llm,
             allow_code_execution=True,
             code_execution_mode="safe",  # Uses Docker for safety
-            max_execution_time=300, 
+            max_execution_time=100, 
             max_retry_limit=3 ,
             tools=[code_interpreter]
     )
